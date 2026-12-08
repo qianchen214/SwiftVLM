@@ -1,0 +1,14 @@
+# Environment used for the paper (LLaVA v1.2.2.post1 pins). Install PyTorch matching your CUDA first if needed.
+torch==2.1.2
+torchvision==0.16.2
+transformers==4.37.2
+tokenizers==0.15.1
+sentencepiece==0.1.99
+protobuf==4.25.9
+accelerate==0.21.0
+shortuuid
+numpy<2
+pillow
+requests
+pyyaml
+tqdm
