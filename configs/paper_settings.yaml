@@ -1,0 +1,33 @@
+swiftvlm:
+  layers: [3, 11, 15]
+  default_budget: avg_192
+  budgets:
+    avg_128: {r1: 0.152, r2: 0.20, r3: 0.266, r4: 0.021}
+    avg_192: {r1: 0.303, r2: 0.303, r3: 0.476, r4: 0.061}
+
+benchmarks:
+  textvqa:
+    runner: vqa                      # llava.eval.model_vqa_loader + llava.eval.eval_textvqa
+    conv_mode: vicuna_v1
+    prompt_format: instruction_first # "<instruction>\n<question>", OCR tokens dropped
+    metric: TextVQA accuracy (official m4c evaluator, llava/eval/m4c_evaluator.py)
+  gqa:
+    runner: vqa                      # llava.eval.model_vqa_loader + llava.eval.eval_gqa
+    conv_mode: vicuna_v1
+    prompt_format: instruction_first
+    metric: exact match after text.rstrip('.').lower() (LLaVA GQA)
+  refcoco:
+    runner: refcoco                  # llava.eval.model_refcoco + llava.eval.eval_refcoco
+    refer_dataset: RefCOCO
+    conv_mode: vicuna_v1
+    metric: Acc@0.5 (IoU after removing square padding), correct / total
+  refcoco_plus:
+    runner: refcoco
+    refer_dataset: RefCOCO+
+    conv_mode: vicuna_v1
+    metric: Acc@0.5, correct / total
+  refcocog:
+    runner: refcoco
+    refer_dataset: RefCOCOg
+    conv_mode: vicuna_v1
+    metric: Acc@0.5, correct / total
